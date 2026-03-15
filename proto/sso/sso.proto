@@ -18,7 +18,10 @@ message LoginRequest {
 }
 
 message LoginResponse {
-  string token = 1;
+  string token      = 1;
+  string username   = 2;
+  string role       = 3;
+  int64  expires_at = 4;
 }
 
 message RegisterRequest {
