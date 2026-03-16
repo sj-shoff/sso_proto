@@ -10,6 +10,7 @@ service Auth {
   rpc Register(RegisterRequest) returns (RegisterResponse) {}
   rpc GetUsers(GetUsersRequest) returns (GetUsersResponse) {}
   rpc UpdateUserRole(UpdateRoleRequest) returns (UpdateRoleResponse) {}
+  rpc InitialBootstrap (BootstrapRequest) returns (BootstrapResponse) {}
 }
 
 message LoginRequest {
@@ -65,3 +66,15 @@ message UpdateRoleRequest {
 }
 
 message UpdateRoleResponse {}
+
+message BootstrapRequest {
+    string app_name     = 1;
+    string app_secret   = 2;
+    string admin_user   = 3;
+    string admin_pass   = 4;
+}
+
+message BootstrapResponse {
+    int64 admin_id = 1;
+    int32 app_id   = 2;
+}

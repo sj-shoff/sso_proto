@@ -601,6 +601,126 @@ func (*UpdateRoleResponse) Descriptor() ([]byte, []int) {
 	return file_sso_sso_proto_rawDescGZIP(), []int{10}
 }
 
+type BootstrapRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AppName       string                 `protobuf:"bytes,1,opt,name=app_name,json=appName,proto3" json:"app_name,omitempty"`
+	AppSecret     string                 `protobuf:"bytes,2,opt,name=app_secret,json=appSecret,proto3" json:"app_secret,omitempty"`
+	AdminUser     string                 `protobuf:"bytes,3,opt,name=admin_user,json=adminUser,proto3" json:"admin_user,omitempty"`
+	AdminPass     string                 `protobuf:"bytes,4,opt,name=admin_pass,json=adminPass,proto3" json:"admin_pass,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BootstrapRequest) Reset() {
+	*x = BootstrapRequest{}
+	mi := &file_sso_sso_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BootstrapRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BootstrapRequest) ProtoMessage() {}
+
+func (x *BootstrapRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sso_sso_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BootstrapRequest.ProtoReflect.Descriptor instead.
+func (*BootstrapRequest) Descriptor() ([]byte, []int) {
+	return file_sso_sso_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *BootstrapRequest) GetAppName() string {
+	if x != nil {
+		return x.AppName
+	}
+	return ""
+}
+
+func (x *BootstrapRequest) GetAppSecret() string {
+	if x != nil {
+		return x.AppSecret
+	}
+	return ""
+}
+
+func (x *BootstrapRequest) GetAdminUser() string {
+	if x != nil {
+		return x.AdminUser
+	}
+	return ""
+}
+
+func (x *BootstrapRequest) GetAdminPass() string {
+	if x != nil {
+		return x.AdminPass
+	}
+	return ""
+}
+
+type BootstrapResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AdminId       int64                  `protobuf:"varint,1,opt,name=admin_id,json=adminId,proto3" json:"admin_id,omitempty"`
+	AppId         int32                  `protobuf:"varint,2,opt,name=app_id,json=appId,proto3" json:"app_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BootstrapResponse) Reset() {
+	*x = BootstrapResponse{}
+	mi := &file_sso_sso_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BootstrapResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BootstrapResponse) ProtoMessage() {}
+
+func (x *BootstrapResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sso_sso_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BootstrapResponse.ProtoReflect.Descriptor instead.
+func (*BootstrapResponse) Descriptor() ([]byte, []int) {
+	return file_sso_sso_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *BootstrapResponse) GetAdminId() int64 {
+	if x != nil {
+		return x.AdminId
+	}
+	return 0
+}
+
+func (x *BootstrapResponse) GetAppId() int32 {
+	if x != nil {
+		return x.AppId
+	}
+	return 0
+}
+
 var File_sso_sso_proto protoreflect.FileDescriptor
 
 const file_sso_sso_proto_rawDesc = "" +
@@ -640,13 +760,25 @@ const file_sso_sso_proto_rawDesc = "" +
 	"\x11UpdateRoleRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x19\n" +
 	"\bnew_role\x18\x02 \x01(\tR\anewRole\"\x14\n" +
-	"\x12UpdateRoleResponse2\xab\x02\n" +
+	"\x12UpdateRoleResponse\"\x8a\x01\n" +
+	"\x10BootstrapRequest\x12\x19\n" +
+	"\bapp_name\x18\x01 \x01(\tR\aappName\x12\x1d\n" +
+	"\n" +
+	"app_secret\x18\x02 \x01(\tR\tappSecret\x12\x1d\n" +
+	"\n" +
+	"admin_user\x18\x03 \x01(\tR\tadminUser\x12\x1d\n" +
+	"\n" +
+	"admin_pass\x18\x04 \x01(\tR\tadminPass\"E\n" +
+	"\x11BootstrapResponse\x12\x19\n" +
+	"\badmin_id\x18\x01 \x01(\x03R\aadminId\x12\x15\n" +
+	"\x06app_id\x18\x02 \x01(\x05R\x05appId2\xf0\x02\n" +
 	"\x04Auth\x120\n" +
 	"\x05Login\x12\x11.sso.LoginRequest\x1a\x12.sso.LoginResponse\"\x00\x126\n" +
 	"\aRefresh\x12\x13.sso.RefreshRequest\x1a\x14.sso.RefreshResponse\"\x00\x129\n" +
 	"\bRegister\x12\x14.sso.RegisterRequest\x1a\x15.sso.RegisterResponse\"\x00\x129\n" +
 	"\bGetUsers\x12\x14.sso.GetUsersRequest\x1a\x15.sso.GetUsersResponse\"\x00\x12C\n" +
-	"\x0eUpdateUserRole\x12\x16.sso.UpdateRoleRequest\x1a\x17.sso.UpdateRoleResponse\"\x00B\rZ\vsso/gen/ssob\x06proto3"
+	"\x0eUpdateUserRole\x12\x16.sso.UpdateRoleRequest\x1a\x17.sso.UpdateRoleResponse\"\x00\x12C\n" +
+	"\x10InitialBootstrap\x12\x15.sso.BootstrapRequest\x1a\x16.sso.BootstrapResponse\"\x00B\rZ\vsso/gen/ssob\x06proto3"
 
 var (
 	file_sso_sso_proto_rawDescOnce sync.Once
@@ -660,7 +792,7 @@ func file_sso_sso_proto_rawDescGZIP() []byte {
 	return file_sso_sso_proto_rawDescData
 }
 
-var file_sso_sso_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_sso_sso_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_sso_sso_proto_goTypes = []any{
 	(*LoginRequest)(nil),       // 0: sso.LoginRequest
 	(*LoginResponse)(nil),      // 1: sso.LoginResponse
@@ -673,6 +805,8 @@ var file_sso_sso_proto_goTypes = []any{
 	(*GetUsersResponse)(nil),   // 8: sso.GetUsersResponse
 	(*UpdateRoleRequest)(nil),  // 9: sso.UpdateRoleRequest
 	(*UpdateRoleResponse)(nil), // 10: sso.UpdateRoleResponse
+	(*BootstrapRequest)(nil),   // 11: sso.BootstrapRequest
+	(*BootstrapResponse)(nil),  // 12: sso.BootstrapResponse
 }
 var file_sso_sso_proto_depIdxs = []int32{
 	7,  // 0: sso.GetUsersResponse.users:type_name -> sso.User
@@ -681,13 +815,15 @@ var file_sso_sso_proto_depIdxs = []int32{
 	4,  // 3: sso.Auth.Register:input_type -> sso.RegisterRequest
 	6,  // 4: sso.Auth.GetUsers:input_type -> sso.GetUsersRequest
 	9,  // 5: sso.Auth.UpdateUserRole:input_type -> sso.UpdateRoleRequest
-	1,  // 6: sso.Auth.Login:output_type -> sso.LoginResponse
-	3,  // 7: sso.Auth.Refresh:output_type -> sso.RefreshResponse
-	5,  // 8: sso.Auth.Register:output_type -> sso.RegisterResponse
-	8,  // 9: sso.Auth.GetUsers:output_type -> sso.GetUsersResponse
-	10, // 10: sso.Auth.UpdateUserRole:output_type -> sso.UpdateRoleResponse
-	6,  // [6:11] is the sub-list for method output_type
-	1,  // [1:6] is the sub-list for method input_type
+	11, // 6: sso.Auth.InitialBootstrap:input_type -> sso.BootstrapRequest
+	1,  // 7: sso.Auth.Login:output_type -> sso.LoginResponse
+	3,  // 8: sso.Auth.Refresh:output_type -> sso.RefreshResponse
+	5,  // 9: sso.Auth.Register:output_type -> sso.RegisterResponse
+	8,  // 10: sso.Auth.GetUsers:output_type -> sso.GetUsersResponse
+	10, // 11: sso.Auth.UpdateUserRole:output_type -> sso.UpdateRoleResponse
+	12, // 12: sso.Auth.InitialBootstrap:output_type -> sso.BootstrapResponse
+	7,  // [7:13] is the sub-list for method output_type
+	1,  // [1:7] is the sub-list for method input_type
 	1,  // [1:1] is the sub-list for extension type_name
 	1,  // [1:1] is the sub-list for extension extendee
 	0,  // [0:1] is the sub-list for field type_name
@@ -704,7 +840,7 @@ func file_sso_sso_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sso_sso_proto_rawDesc), len(file_sso_sso_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

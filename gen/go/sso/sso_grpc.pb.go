@@ -19,11 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Auth_Login_FullMethodName          = "/sso.Auth/Login"
-	Auth_Refresh_FullMethodName        = "/sso.Auth/Refresh"
-	Auth_Register_FullMethodName       = "/sso.Auth/Register"
-	Auth_GetUsers_FullMethodName       = "/sso.Auth/GetUsers"
-	Auth_UpdateUserRole_FullMethodName = "/sso.Auth/UpdateUserRole"
+	Auth_Login_FullMethodName            = "/sso.Auth/Login"
+	Auth_Refresh_FullMethodName          = "/sso.Auth/Refresh"
+	Auth_Register_FullMethodName         = "/sso.Auth/Register"
+	Auth_GetUsers_FullMethodName         = "/sso.Auth/GetUsers"
+	Auth_UpdateUserRole_FullMethodName   = "/sso.Auth/UpdateUserRole"
+	Auth_InitialBootstrap_FullMethodName = "/sso.Auth/InitialBootstrap"
 )
 
 // AuthClient is the client API for Auth service.
@@ -35,6 +36,7 @@ type AuthClient interface {
 	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*RegisterResponse, error)
 	GetUsers(ctx context.Context, in *GetUsersRequest, opts ...grpc.CallOption) (*GetUsersResponse, error)
 	UpdateUserRole(ctx context.Context, in *UpdateRoleRequest, opts ...grpc.CallOption) (*UpdateRoleResponse, error)
+	InitialBootstrap(ctx context.Context, in *BootstrapRequest, opts ...grpc.CallOption) (*BootstrapResponse, error)
 }
 
 type authClient struct {
@@ -95,6 +97,16 @@ func (c *authClient) UpdateUserRole(ctx context.Context, in *UpdateRoleRequest, 
 	return out, nil
 }
 
+func (c *authClient) InitialBootstrap(ctx context.Context, in *BootstrapRequest, opts ...grpc.CallOption) (*BootstrapResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BootstrapResponse)
+	err := c.cc.Invoke(ctx, Auth_InitialBootstrap_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AuthServer is the server API for Auth service.
 // All implementations must embed UnimplementedAuthServer
 // for forward compatibility.
@@ -104,6 +116,7 @@ type AuthServer interface {
 	Register(context.Context, *RegisterRequest) (*RegisterResponse, error)
 	GetUsers(context.Context, *GetUsersRequest) (*GetUsersResponse, error)
 	UpdateUserRole(context.Context, *UpdateRoleRequest) (*UpdateRoleResponse, error)
+	InitialBootstrap(context.Context, *BootstrapRequest) (*BootstrapResponse, error)
 	mustEmbedUnimplementedAuthServer()
 }
 
@@ -128,6 +141,9 @@ func (UnimplementedAuthServer) GetUsers(context.Context, *GetUsersRequest) (*Get
 }
 func (UnimplementedAuthServer) UpdateUserRole(context.Context, *UpdateRoleRequest) (*UpdateRoleResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateUserRole not implemented")
+}
+func (UnimplementedAuthServer) InitialBootstrap(context.Context, *BootstrapRequest) (*BootstrapResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method InitialBootstrap not implemented")
 }
 func (UnimplementedAuthServer) mustEmbedUnimplementedAuthServer() {}
 func (UnimplementedAuthServer) testEmbeddedByValue()              {}
@@ -240,6 +256,24 @@ func _Auth_UpdateUserRole_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Auth_InitialBootstrap_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BootstrapRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServer).InitialBootstrap(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Auth_InitialBootstrap_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServer).InitialBootstrap(ctx, req.(*BootstrapRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Auth_ServiceDesc is the grpc.ServiceDesc for Auth service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -266,6 +300,10 @@ var Auth_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateUserRole",
 			Handler:    _Auth_UpdateUserRole_Handler,
+		},
+		{
+			MethodName: "InitialBootstrap",
+			Handler:    _Auth_InitialBootstrap_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
